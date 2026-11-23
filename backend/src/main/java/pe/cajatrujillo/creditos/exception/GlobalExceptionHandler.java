@@ -91,6 +91,16 @@ public class GlobalExceptionHandler {
                 .body(ErrorResponse.of(500, "Error al acceder a la base de datos. Intente nuevamente."));
     }
 
+    @ExceptionHandler(org.springframework.web.servlet.resource.NoResourceFoundException.class)
+    public ResponseEntity<ErrorResponse> rutaInexistente(Exception ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ErrorResponse.of(404, "La ruta solicitada no existe."));
+    }
+
+    @ExceptionHandler(org.springframework.web.HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<ErrorResponse> metodoNoPermitido(Exception ex) {
+        return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED).body(ErrorResponse.of(405, "Método HTTP no permitido para esta ruta."));
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> general(Exception ex) {
         log.error("Error no controlado", ex);
