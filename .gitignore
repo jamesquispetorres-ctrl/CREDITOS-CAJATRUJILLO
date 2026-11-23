@@ -1,0 +1,16 @@
+# Backend
+backend/target/
+backend/uploads/
+*.class
+*.log
+# Frontend
+frontend/node_modules/
+frontend/dist/
+# IDE / SO
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+# Configuración local con credenciales
+backend/src/main/resources/application-local.properties
