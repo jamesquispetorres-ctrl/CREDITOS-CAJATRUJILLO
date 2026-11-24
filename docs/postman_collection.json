@@ -1,0 +1,240 @@
+{
+  "info": {
+    "name": "Caja Trujillo – Solicitudes de Crédito (API)",
+    "description": "Endpoints principales. Ejecute primero una petición de la carpeta '01 Autenticación': el script guarda el token JWT en la variable {{token}}.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "token", "value": "" },
+    { "key": "idSolicitud", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "01 Autenticación (CU01)",
+      "item": [
+        {
+          "name": "Login ASESOR",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 200) { pm.collectionVariables.set('token', pm.response.json().token); }"] } }],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"nombreUsuario\": \"asesor\",\n  \"contrasena\": \"123456\"\n}" }
+          }
+        },
+        {
+          "name": "Login ANALISTA",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 200) { pm.collectionVariables.set('token', pm.response.json().token); }"] } }],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"nombreUsuario\": \"analista\",\n  \"contrasena\": \"123456\"\n}" }
+          }
+        },
+        {
+          "name": "Login APROBADOR",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 200) { pm.collectionVariables.set('token', pm.response.json().token); }"] } }],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"nombreUsuario\": \"aprobador\",\n  \"contrasena\": \"123456\"\n}" }
+          }
+        },
+        {
+          "name": "Login ADMIN",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 200) { pm.collectionVariables.set('token', pm.response.json().token); }"] } }],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"nombreUsuario\": \"admin\",\n  \"contrasena\": \"123456\"\n}" }
+          }
+        },
+        {
+          "name": "Login con clave incorrecta (401)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"nombreUsuario\": \"asesor\",\n  \"contrasena\": \"incorrecta\"\n}" }
+          }
+        },
+        { "name": "Usuario actual", "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" } }
+      ]
+    },
+    {
+      "name": "02 Clientes (CU02, CU03)",
+      "item": [
+        {
+          "name": "Registrar cliente (ASESOR)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/clientes",
+            "body": { "mode": "raw", "raw": "{\n  \"tipoDocumento\": \"DNI\",\n  \"numeroDocumento\": \"71234567\",\n  \"nombres\": \"Sofía\",\n  \"apellidos\": \"Paredes Ruiz\",\n  \"telefono\": \"945123456\",\n  \"correo\": \"sofia.paredes@correo.pe\"\n}" }
+          }
+        },
+        {
+          "name": "Registrar cliente duplicado (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/clientes",
+            "body": { "mode": "raw", "raw": "{\n  \"tipoDocumento\": \"DNI\",\n  \"numeroDocumento\": \"70112233\",\n  \"nombres\": \"Ana\",\n  \"apellidos\": \"Duplicada\"\n}" }
+          }
+        },
+        { "name": "Buscar por documento", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/clientes?documento=70112233", "host": ["{{baseUrl}}"], "path": ["clientes"], "query": [{ "key": "documento", "value": "70112233" }] } } },
+        { "name": "Buscar por nombre", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/clientes?nombre=Quispe", "host": ["{{baseUrl}}"], "path": ["clientes"], "query": [{ "key": "nombre", "value": "Quispe" }] } } },
+        { "name": "Solicitudes de un cliente", "request": { "method": "GET", "url": "{{baseUrl}}/clientes/1/solicitudes" } }
+      ]
+    },
+    {
+      "name": "03 Solicitudes (CU04, CU05, CU06, CU09)",
+      "item": [
+        { "name": "Tipos de crédito", "request": { "method": "GET", "url": "{{baseUrl}}/solicitudes/tipos-credito" } },
+        {
+          "name": "Registrar solicitud JSON (ASESOR)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 201) { pm.collectionVariables.set('idSolicitud', pm.response.json().idSolicitud); }"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/solicitudes",
+            "body": { "mode": "raw", "raw": "{\n  \"idCliente\": 4,\n  \"tipoCredito\": \"Crédito Personal\",\n  \"monto\": 6000,\n  \"plazoMeses\": 12\n}" }
+          }
+        },
+        {
+          "name": "Registrar solicitud con adjunto (multipart, ASESOR)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 201) { pm.collectionVariables.set('idSolicitud', pm.response.json().idSolicitud); }"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/solicitudes",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "solicitud", "type": "text", "value": "{\"idCliente\":2,\"tipoCredito\":\"Crédito MYPE\",\"monto\":15000,\"plazoMeses\":24}", "contentType": "application/json" },
+                { "key": "archivos", "type": "file", "src": [] },
+                { "key": "tiposDocumento", "type": "text", "value": "DNI" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar con filtros",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes?estado=En evaluación&desde=2026-09-01&hasta=2026-12-31&cliente=",
+              "host": ["{{baseUrl}}"], "path": ["solicitudes"],
+              "query": [
+                { "key": "estado", "value": "En evaluación" },
+                { "key": "desde", "value": "2026-09-01" },
+                { "key": "hasta", "value": "2026-12-31" },
+                { "key": "cliente", "value": "" }
+              ]
+            }
+          }
+        },
+        { "name": "Resumen por estado (Dashboard)", "request": { "method": "GET", "url": "{{baseUrl}}/solicitudes/resumen" } },
+        { "name": "Detalle de solicitud", "request": { "method": "GET", "url": "{{baseUrl}}/solicitudes/{{idSolicitud}}" } },
+        { "name": "Historial (seguimiento)", "request": { "method": "GET", "url": "{{baseUrl}}/solicitudes/{{idSolicitud}}/historial" } },
+        {
+          "name": "Actualizar estado (ASESOR/ANALISTA)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/solicitudes/{{idSolicitud}}/estado",
+            "body": { "mode": "raw", "raw": "{\n  \"estado\": \"Observada\",\n  \"comentario\": \"Falta copia de recibo de luz\"\n}" }
+          }
+        },
+        { "name": "Descargar documento", "request": { "method": "GET", "url": "{{baseUrl}}/solicitudes/documentos/1" } }
+      ]
+    },
+    {
+      "name": "04 Evaluación y resultado (CU07, CU08)",
+      "item": [
+        {
+          "name": "Registrar evaluación (ANALISTA)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/evaluaciones",
+            "body": { "mode": "raw", "raw": "{\n  \"idSolicitud\": {{idSolicitud}},\n  \"capacidadPago\": 1500,\n  \"observaciones\": \"Ingresos sustentados\",\n  \"marcarObservada\": false\n}" }
+          }
+        },
+        { "name": "Ver evaluación", "request": { "method": "GET", "url": "{{baseUrl}}/evaluaciones/solicitud/{{idSolicitud}}" } },
+        {
+          "name": "Rechazar sin motivo (400, APROBADOR)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/evaluaciones/solicitud/{{idSolicitud}}/resultado",
+            "body": { "mode": "raw", "raw": "{\n  \"resultado\": \"Rechazada\"\n}" }
+          }
+        },
+        {
+          "name": "Aprobar (APROBADOR)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/evaluaciones/solicitud/{{idSolicitud}}/resultado",
+            "body": { "mode": "raw", "raw": "{\n  \"resultado\": \"Aprobada\",\n  \"motivo\": \"\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Reportes (CU10)",
+      "item": [
+        { "name": "Resumen por estado", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/reportes/por-estado?desde=2026-09-01&hasta=2026-12-31", "host": ["{{baseUrl}}"], "path": ["reportes", "por-estado"], "query": [{ "key": "desde", "value": "2026-09-01" }, { "key": "hasta", "value": "2026-12-31" }] } } },
+        { "name": "Detalle por rango", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/reportes/solicitudes?desde=2026-10-01&hasta=2026-11-30", "host": ["{{baseUrl}}"], "path": ["reportes", "solicitudes"], "query": [{ "key": "desde", "value": "2026-10-01" }, { "key": "hasta", "value": "2026-11-30" }] } } },
+        { "name": "Exportar CSV", "request": { "method": "GET", "url": "{{baseUrl}}/reportes/csv" } }
+      ]
+    },
+    {
+      "name": "06 Usuarios (CU11, ADMIN)",
+      "item": [
+        { "name": "Listar usuarios", "request": { "method": "GET", "url": "{{baseUrl}}/usuarios" } },
+        { "name": "Listar roles", "request": { "method": "GET", "url": "{{baseUrl}}/usuarios/roles" } },
+        {
+          "name": "Crear usuario",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/usuarios",
+            "body": { "mode": "raw", "raw": "{\n  \"nombreUsuario\": \"asesor2\",\n  \"contrasena\": \"123456\",\n  \"nombres\": \"Rocío\",\n  \"apellidos\": \"León Vera\",\n  \"idRol\": 1,\n  \"estado\": \"ACTIVO\"\n}" }
+          }
+        },
+        {
+          "name": "Editar usuario",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/usuarios/5",
+            "body": { "mode": "raw", "raw": "{\n  \"nombreUsuario\": \"asesor2\",\n  \"contrasena\": \"\",\n  \"nombres\": \"Rocío\",\n  \"apellidos\": \"León Vera\",\n  \"idRol\": 2,\n  \"estado\": \"ACTIVO\"\n}" }
+          }
+        },
+        {
+          "name": "Desactivar usuario",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/usuarios/5/estado",
+            "body": { "mode": "raw", "raw": "{\n  \"estado\": \"INACTIVO\"\n}" }
+          }
+        }
+      ]
+    }
+  ]
+}

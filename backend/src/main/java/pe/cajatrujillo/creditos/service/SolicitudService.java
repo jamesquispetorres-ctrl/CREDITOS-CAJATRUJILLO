@@ -26,4 +26,5 @@ public interface SolicitudService {
     SolicitudCredito cambiarEstado(int idSolicitud, CambioEstadoRequest request);
     List<ResumenEstadoDTO> resumenPorEstado();
     Documento obtenerDocumento(int idDocumento);
+    List<String> tiposCredito();
 }

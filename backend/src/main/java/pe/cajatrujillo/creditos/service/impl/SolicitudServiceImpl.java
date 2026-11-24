@@ -194,6 +194,9 @@ public class SolicitudServiceImpl implements SolicitudService {
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe el documento solicitado."));
     }
 
+    @Override
+    public List<String> tiposCredito() { return TIPOS_CREDITO; }
+
     private void registrarHistorial(int idSolicitud, String estado, String comentario) {
         historialDAO.insertar(new HistorialEstado(idSolicitud, estado, LocalDateTime.now(), recortar(comentario, 250)));
     }

@@ -33,7 +33,6 @@ import pe.cajatrujillo.creditos.model.HistorialEstado;
 import pe.cajatrujillo.creditos.model.SolicitudCredito;
 import pe.cajatrujillo.creditos.service.AlmacenamientoService;
 import pe.cajatrujillo.creditos.service.SolicitudService;
-import pe.cajatrujillo.creditos.service.impl.SolicitudServiceImpl;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -84,7 +83,7 @@ public class SolicitudController {
 
     @GetMapping("/tipos-credito")
     public List<String> tiposCredito() {
-        return SolicitudServiceImpl.TIPOS_CREDITO;
+        return solicitudService.tiposCredito();
     }
 
     /** CU05 Consultar solicitudes con filtros por estado, fechas y cliente. */
